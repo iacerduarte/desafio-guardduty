@@ -4,16 +4,21 @@
 🎯 Desafio Criativo: Do Alerta à Resposta: Prompt para Investigar um Achado do Amazon GuardDuty
 Bem-vindo ao Desafio Criativo.
 Nesta atividade, você seguirá algumas etapas simples que, ao final, irão ajudar a escrever o Prompt que transforma um achado do Amazon GuardDuty em uma investigação organizada, com hipóteses, evidências a checar e uma resposta que você consegue justificar.
+
 💡 Sobre o Exercício
 Um bom prompt nasce de intenção clara, contexto e instruções específicas. Durante o desafio, você irá organizar suas ideias e transformá-las em comandos claros.
+
 🧩 Construção Passo a Passo
 Cada etapa adicionará uma nova peça ao seu prompt final. Ao concluir todas, você terá um prompt capaz de orientar uma IA a produzir exatamente o que você imaginou.
+
 🚀 Como Resolver
 Siga cada passo com atenção, registre suas respostas e, ao final, una todos os elementos para formar seu prompt final.
 Aproveite o processo criativo!
 Você está acompanhando bem. Siga.
+
 🧱 Passo 1: Descreva o Achado e Quem Vai Ler a Sua Análise
 Nesta etapa, você vai dizer em linguagem natural qual achado do GuardDuty você está investigando, em que recurso ele apareceu e para quem a análise precisa fazer sentido.
+
 ✍️ O que fazer
 "Analise este alerta do GuardDuty" devolve um texto que serve para qualquer alerta e para nenhum. A IA não sabe se o recurso afetado é um servidor de produção ou uma máquina de teste, se o acesso veio de um país onde a sua equipe trabalha, nem quem vai ler a resposta.
 Comece nomeando o achado com os dados que o próprio GuardDuty mostra no console: tipo, recurso afetado, severidade e quando aconteceu. Depois diga quem recebe a análise, porque a mesma investigação é escrita de um jeito para quem já responde incidentes todo dia e de outro para quem acabou de assumir a conta da AWS.
@@ -31,6 +36,7 @@ Antes de escrever, responda para si:
 •	Qual é o tipo do achado e em que recurso ele apareceu? Instância EC2, usuário IAM, chave de acesso, bucket do S3?
 •	Qual é a severidade que o GuardDuty atribuiu, e em que janela de tempo o achado foi gerado?
 •	Quem vai ler a sua análise, e o que essa pessoa precisa decidir depois de ler?
+
 📋 Modelo para você adaptar
 Copie o bloco abaixo no seu editor de texto e preencha os campos entre colchetes:
 textCopiar
@@ -46,6 +52,7 @@ O achado:
 Quem vai ler sua resposta: [cargo da pessoa e o quanto ela já conhece do ambiente].
 
 O que eu preciso ao final: [a decisão ou o entregável que essa pessoa espera, em uma frase].
+
 ✨ Exemplo preenchido
 Veja como ficaria o Modelo acima já preenchido em um caso real (use como referência, não copie literalmente):
 textCopiar
@@ -62,8 +69,10 @@ Quem vai ler sua resposta: a pessoa de plantão da equipe de infraestrutura, que
 
 O que eu preciso ao final: decidir se derrubo o acesso à instância agora ou se continuo investigando antes de agir.
 Tudo certo até aqui. Continue.
+
 🧱 Passo 2: Dê Contexto do Ambiente, Formato da Resposta e os Limites
 Nesta etapa, você vai somar ao seu prompt o que você sabe do ambiente, a ordem em que a análise deve ser entregue e as regras que impedem a IA de preencher o que ela não tem como saber.
+
 ✍️ O que fazer
 O Passo 1 disse qual é o achado. Falta dizer o que existe em volta dele, e principalmente o que a IA não pode afirmar.
 Um achado do GuardDuty é uma suspeita, não um veredito. Quem decide se aquilo é incidente, teste autorizado ou comportamento normal do ambiente é quem conhece o ambiente. Sem esse contexto, a IA inventa a parte que falta: cria um ID de instância que não existe, atribui o tráfego a um país que você nunca mencionou, ou escreve "provavelmente falso positivo" sem nenhuma evidência que sustente isso. O modelo não faz por má-fé, faz porque o prompt pediu uma conclusão e não ofereceu a saída de dizer que a informação não está disponível.
@@ -72,6 +81,7 @@ Antes de escrever, responda para si:
 •	O que esse recurso faz no dia a dia, quem costuma acessar ele e a partir de onde?
 •	O que já está configurado e você consegue confirmar? Regra do security group, MFA no usuário, rotação da chave de acesso, CloudTrail habilitado na região?
 •	Que ações de contenção, na sua conta, derrubariam algo importante se tomadas por engano?
+
 📋 Modelo para você adaptar
 Copie o bloco abaixo e cole logo depois do que você escreveu no Passo 1:
 textCopiar
@@ -94,6 +104,7 @@ Regras que você sempre segue:
 - Nunca conclua que é falso positivo sem dizer qual evidência sustentaria essa conclusão.
 - Antes de sugerir uma ação que derruba acesso, apaga recurso ou revoga credencial, diga o impacto dela em uma linha.
 - Se faltar informação para alguma etapa, diga exatamente o que falta em vez de preencher.
+
 ✨ Exemplo preenchido
 Veja como ficaria o Modelo acima já preenchido em um caso real (use como referência, não copie literalmente):
 textCopiar
@@ -117,8 +128,10 @@ Regras que você sempre segue:
 - Antes de sugerir uma ação que derruba acesso, apaga recurso ou revoga credencial, diga o impacto dela em uma linha.
 - Se faltar informação para alguma etapa, diga exatamente o que falta em vez de preencher.
 Bom avanço. Continue.
+
 🧱 Passo 3: Una as Peças, Teste nos Casos Difíceis e Refine
 Nesta etapa, você vai juntar os dois blocos anteriores em um único Prompt, rodar ele em uma IA de sua preferência e ajustar o que escapou.
+
 ✍️ O que fazer
 Junte o Passo 1 e o Passo 2 em um texto só, nesta ordem: descrição do achado e quem lê, depois contexto do ambiente, formato da resposta e regras.
 Cole esse Prompt em uma IA de sua preferência e leia a resposta como se você fosse a pessoa de plantão às três da manhã. O que importa não é a análise parecer completa, é você conseguir checar cada afirmação dela.
@@ -141,6 +154,7 @@ Mais para a frente nesta Trilha você vai simular um ataque de força bruta com 
 textCopiar
 UnauthorizedAccess:EC2/SSHBruteForce
 do lado de quem defende, e investigar o próprio ataque é a melhor forma de ver se o seu Prompt aguenta um caso real.
+
 📋 Modelo para você adaptar
 Este é o seu prompt final. Preencha juntando o que você escreveu nos passos anteriores:
 textCopiar
@@ -178,6 +192,7 @@ Regras que você sempre segue:
 - Se faltar informação para alguma etapa, diga exatamente o que falta em vez de preencher.
 
 Se algum dado que você precisa para concluir não estiver acima, pergunte antes de responder.
+
 ✨ Exemplo preenchido
 Veja como ficaria o Modelo acima já preenchido em um caso real (use como referência, não copie literalmente):
 textCopiar
@@ -216,6 +231,7 @@ Regras que você sempre segue:
 
 Se algum dado que você precisa para concluir não estiver acima, pergunte antes de responder.
 Repare na última linha do Prompt e na regra de não inventar dado. As duas tratam do mesmo problema: um modelo prefere preencher a lacuna a deixar a pergunta sem resposta. Em segurança isso custa caro, porque uma análise que soa confiante leva alguém a derrubar o recurso errado às três da manhã. Autorizar a pergunta e proibir a invenção é o que mantém a investigação do seu lado.
+
 ☁️ Como entregar seu Desafio
 Salve seu Prompt final em um arquivo
 textCopiar
